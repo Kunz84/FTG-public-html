@@ -253,7 +253,7 @@
            ========================================================= */
         .reviews { background: var(--navy); padding: 80px 0 112px; }
         .reviews .eyebrow { display: block; text-align: center; margin-bottom: 36px; }
-        /* 5 reviews: 3 on top, 2 centered below (6-col grid, each card spans 2) */
+        /* 5 reviews: 2 featured on top (span 3), 3 below (span 2) — 6-col grid */
         .review-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; }
         .review-card {
             grid-column: span 2;
@@ -283,8 +283,10 @@
         }
         .reviewer-name { display: block; font-size: 15px; font-weight: 700; color: var(--white); line-height: 1.3; }
         .reviewer-role { display: block; font-size: 13px; color: var(--text-dim); line-height: 1.3; }
-        .review-card:nth-child(4) { grid-column: 2 / span 2; }
-        .review-card:nth-child(5) { grid-column: 4 / span 2; }
+        /* Featured (showcased) reviews: wider, roomier, larger quote */
+        .review-card--featured { grid-column: span 3; padding: 36px 34px; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.32), 0 0 0 1px rgba(7, 230, 222, 0.18); }
+        .review-card--featured .stars { font-size: 20px; margin-bottom: 22px; }
+        .review-card--featured blockquote { font-size: 17px; line-height: 1.7; }
 
         /* =========================================================
            SECTION 4 — WHAT WE BUILD (LIGHT)
@@ -459,7 +461,6 @@
             text-align: center;
         }
         .tier--active { background: rgba(7, 230, 222, 0.06); border: 1px solid rgba(7, 230, 222, 0.55); }
-        .tier--muted { border: 1px dashed rgba(255, 255, 255, 0.2); opacity: 0.72; }
         .tier:not(:last-child)::after {
             content: "\2192";
             position: absolute;
@@ -469,7 +470,6 @@
             color: var(--turq);
         }
         .tier-num { font-size: 11.5px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--turq); }
-        .tier--muted .tier-num { color: var(--text-dim); }
         .tier-name { font-size: 17px; font-weight: 800; color: var(--white); line-height: 1.3; margin-top: 2px; }
         .tier-desc { font-size: 14px; color: var(--text-dim); }
         .tier-entry { margin-top: 8px; font-size: 13px; font-weight: 600; color: var(--offwhite); }
@@ -534,6 +534,7 @@
             .review-grid { grid-template-columns: repeat(2, 1fr); }
             .review-card, .review-card:nth-child(4) { grid-column: auto; }
             .review-card:nth-child(5) { grid-column: 1 / -1; justify-self: center; max-width: calc(50% - 10px); }
+            .review-card--featured { grid-column: 1 / -1; }
             .origin-grid { gap: 48px; }
             .case-card--wide { grid-template-columns: 1fr; }
             .case-card--wide .case-visual { order: 0; aspect-ratio: 16 / 9; min-height: 0; }
@@ -598,6 +599,8 @@
                 scrollbar-color: rgba(7, 230, 222, 0.4) transparent;
             }
             .review-card, .review-card:nth-child(5) { flex: 0 0 84%; max-width: none; scroll-snap-align: center; }
+            .review-card--featured { padding: 28px 24px; }
+            .review-card--featured blockquote { font-size: 15.5px; line-height: 1.65; }
 
             .service-grid { grid-template-columns: 1fr; gap: 16px; }
             .service-card:nth-child(5) { max-width: none; justify-self: stretch; }
@@ -704,25 +707,17 @@
             <div class="container">
                 <p class="eyebrow" id="reviews-label">What People Say</p>
                 <div class="review-grid">
-                    <figure class="review-card">
+                    <figure class="review-card review-card--featured">
                         <div class="stars" role="img" aria-label="5 out of 5 stars"></div>
-                        <blockquote>“I give David a 10 out of 10 for content, speed, and creativity, from the copy all the way to the banner he designed for me. In less than a week, the site was 95% done.”</blockquote>
+                        <blockquote>“I came in without a clear business idea. Using the system, I validated my concept, assembled a development team, and launched mobile apps and a web app. We're now in go-to-market launch phase. The Business Launchpad gave me the structure to go from nothing to a fully built AI-powered platform.”</blockquote>
                         <figcaption class="reviewer">
-                            <span class="avatar" aria-hidden="true">J</span>
-                            <span><span class="reviewer-name">Joe Benner</span><span class="reviewer-role">JB Performance LLC</span></span>
+                            <span class="avatar" aria-hidden="true">S</span>
+                            <span><span class="reviewer-name">Sonali</span><span class="reviewer-role">Founder · SaferHome.ai</span></span>
                         </figcaption>
                     </figure>
-                    <figure class="review-card">
+                    <figure class="review-card review-card--featured">
                         <div class="stars" role="img" aria-label="5 out of 5 stars"></div>
-                        <blockquote>“Working with David has been a game-changer. His depth of knowledge in AI systems and his structured approach turns overwhelming projects into clear, achievable roadmaps.”</blockquote>
-                        <figcaption class="reviewer">
-                            <span class="avatar" aria-hidden="true">H</span>
-                            <span><span class="reviewer-name">Hamad</span><span class="reviewer-role">Web Developer</span></span>
-                        </figcaption>
-                    </figure>
-                    <figure class="review-card">
-                        <div class="stars" role="img" aria-label="5 out of 5 stars"></div>
-                        <blockquote>“David introduced me to the real potential of AI, advanced prompting, AI agents, and building automated workflows. Through his guidance, I discovered how tools like Claude and ChatGPT could help me build things I previously thought required an entire development team.”</blockquote>
+                        <blockquote>“David introduced me to the real potential of AI, advanced prompting, AI agents, and building automated workflows. Through his guidance and the Business Launchpad, I discovered how tools like Claude and ChatGPT could help me build things I previously thought required an entire development team. Today, I've started building my own website — a complete social media ecosystem offering digital tools, services, prompts, and e-books. I'm genuinely amazed by David's products, knowledge, and the way he thinks about business and technology.”</blockquote>
                         <figcaption class="reviewer">
                             <span class="avatar" aria-hidden="true">U</span>
                             <span><span class="reviewer-name">Usman</span><span class="reviewer-role">Digital Business Builder</span></span>
@@ -730,15 +725,23 @@
                     </figure>
                     <figure class="review-card">
                         <div class="stars" role="img" aria-label="5 out of 5 stars"></div>
-                        <blockquote>“I came in without a clear business idea. Using the system, I validated my concept, assembled a development team, and launched mobile apps and a web app. We're now in go-to-market launch phase.”</blockquote>
+                        <blockquote>“I give David a 10 out of 10 for content, speed, and creativity, from the copy all the way to the banner he designed for me. In less than a week, the site was 95% done. He pulled most of what he needed from my social media, YouTube channel, and eBay listings. If you can give David some content and help him understand your business, I don't see why you wouldn't be as happy with the results as I am.”</blockquote>
                         <figcaption class="reviewer">
-                            <span class="avatar" aria-hidden="true">S</span>
-                            <span><span class="reviewer-name">Sonali</span><span class="reviewer-role">Founder · SaferHome.ai</span></span>
+                            <span class="avatar" aria-hidden="true">J</span>
+                            <span><span class="reviewer-name">Joe Benner</span><span class="reviewer-role">JB Performance LLC</span></span>
                         </figcaption>
                     </figure>
                     <figure class="review-card">
                         <div class="stars" role="img" aria-label="5 out of 5 stars"></div>
-                        <blockquote>“David has a gift for making complex AI concepts feel accessible and actionable. His patience and dedication to helping others succeed is what sets him apart.”</blockquote>
+                        <blockquote>“Working with David has been a game-changer. His depth of knowledge in AI systems and his structured approach turns overwhelming projects into clear, achievable roadmaps. The way he breaks down complex AI concepts into actionable steps makes working with him both productive and genuinely educational.”</blockquote>
+                        <figcaption class="reviewer">
+                            <span class="avatar" aria-hidden="true">H</span>
+                            <span><span class="reviewer-name">Hamad</span><span class="reviewer-role">Web Developer</span></span>
+                        </figcaption>
+                    </figure>
+                    <figure class="review-card">
+                        <div class="stars" role="img" aria-label="5 out of 5 stars"></div>
+                        <blockquote>“David has a gift for making complex AI concepts feel accessible and actionable. His patience and dedication to helping others succeed is what sets him apart. Working with him has pushed my own understanding of AI implementation to a level I didn't think was possible.”</blockquote>
                         <figcaption class="reviewer">
                             <span class="avatar" aria-hidden="true">S</span>
                             <span><span class="reviewer-name">Shahzaib</span><span class="reviewer-role">AI Developer</span></span>
@@ -951,13 +954,13 @@
                             <span class="tier-desc">Build &amp; Grow</span>
                             <span class="tier-entry">Plans from $1</span>
                         </li>
-                        <li class="tier tier--muted">
+                        <li class="tier tier--active">
                             <span class="tier-num">Tier 3</span>
                             <span class="tier-name">VIP Acceleration</span>
                             <span class="tier-desc">Custom Strategy</span>
                             <span class="tier-entry">Application Only</span>
                         </li>
-                        <li class="tier tier--muted">
+                        <li class="tier tier--active">
                             <span class="tier-num">Tier 4</span>
                             <span class="tier-name">DFY Elite</span>
                             <span class="tier-desc">Done For You</span>
