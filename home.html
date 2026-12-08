@@ -469,9 +469,26 @@
         .tier-entry { margin-top: 8px; font-size: 13px; font-weight: 600; color: var(--offwhite); }
 
         /* =========================================================
-           SECTION 8 — WORK WITH US
+           SECTION 8 — FOLLOW THE JOURNEY + WORK WITH US
            ========================================================= */
         .connect { background: var(--navy); padding: 0; }
+        .connect-social { padding: 112px 0; border-top: 1px solid var(--line-dark); }
+        .social-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+        .social-card {
+            display: flex; flex-direction: column; align-items: center;
+            text-align: center;
+            padding: 44px 24px 40px;
+            background: rgba(30, 41, 59, 0.55);
+            border: 1px solid var(--line-dark);
+            border-radius: 14px;
+            text-decoration: none;
+            transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+        }
+        .social-card:hover { transform: translateY(-4px); border-color: rgba(7, 230, 222, 0.45); background: var(--card); }
+        .social-card svg { width: 40px; height: 40px; color: var(--turq); margin-bottom: 20px; }
+        .social-name { font-size: 19px; font-weight: 600; color: var(--white); margin-bottom: 6px; }
+        .social-desc { font-size: 15px; line-height: 1.5; color: var(--text-dim); max-width: 220px; }
+
         .connect-hire { background: var(--hero-gradient); padding: 120px 0; }
         .hire-title { font-size: clamp(34px, 4.8vw, 60px); font-weight: 700; line-height: 1.1; color: var(--white); max-width: 900px; }
         .hire-sub { margin-top: 24px; font-size: 19px; color: var(--text-dim); max-width: 680px; }
@@ -517,6 +534,7 @@
             .service-grid { grid-template-columns: repeat(2, 1fr); }
             .service-card, .service-card:nth-child(4) { grid-column: auto; }
             .service-card:nth-child(5) { grid-column: 1 / -1; justify-self: center; max-width: calc(50% - 12px); }
+            .social-grid { grid-template-columns: repeat(2, 1fr); }
             .tier-path { grid-template-columns: repeat(2, 1fr); gap: 20px; }
             .tier:not(:last-child)::after { display: none; }
             .case-card--featured { grid-template-columns: 1fr; }
@@ -597,6 +615,13 @@
                 transform: translateX(-50%);
             }
 
+            .connect-social { padding: 72px 0; }
+            .social-grid { gap: 12px; }
+            .social-card { padding: 28px 14px 26px; }
+            .social-card svg { width: 32px; height: 32px; margin-bottom: 14px; }
+            .social-name { font-size: 16px; }
+            .social-desc { font-size: 13.5px; }
+
             .connect-hire { padding: 80px 0; }
             .hire-sub { font-size: 17px; }
             .btn-ring { width: 100%; }
@@ -621,6 +646,7 @@
                     <li><a href="#what-we-build">Services</a></li>
                     <li><a href="#proof">Proof</a></li>
                     <li><a href="#start-here">Start Here</a></li>
+                    <li><a href="#connect">Connect</a></li>
                     <li><a href="#book-a-call" class="nav-cta">Book a Call&nbsp;→</a></li>
                 </ul>
             </nav>
@@ -919,9 +945,61 @@
             </div>
         </section>
 
-        <!-- ================= SECTION 8 — WORK WITH US ================= -->
+        <!-- ================= SECTION 8 — FOLLOW THE JOURNEY + WORK WITH US ================= -->
         <section class="connect" id="connect">
-            <!-- Work With Us (TODO: replace #book-a-call with the live booking page URL) -->
+            <!-- Part A — Follow the Journey (TODO: replace # with live profile URLs) -->
+            <div class="connect-social">
+                <div class="container">
+                    <div class="section-head">
+                        <p class="eyebrow">Connect</p>
+                        <h2>Follow the Journey</h2>
+                    </div>
+                    <div class="social-grid">
+                        <a class="social-card" href="#">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg>
+                            <span class="social-name">YouTube</span>
+                            <span class="social-desc">AI implementation insights and demos</span>
+                        </a>
+                        <a class="social-card" href="#">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                            <span class="social-name">Facebook</span>
+                            <span class="social-desc">Community updates and wins</span>
+                        </a>
+                        <a class="social-card" href="#">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                            <span class="social-name">Instagram</span>
+                            <span class="social-desc">Behind the build</span>
+                        </a>
+                        <a class="social-card" href="#">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+                            <span class="social-name">LinkedIn</span>
+                            <span class="social-desc">Business strategy and AI trends</span>
+                        </a>
+                        <a class="social-card" href="#">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V3c.5 2.8 2.7 5 5.5 5.2"/></svg>
+                            <span class="social-name">TikTok</span>
+                            <span class="social-desc">Quick AI tips and results</span>
+                        </a>
+                        <a class="social-card" href="#">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>
+                            <span class="social-name">Podcast</span>
+                            <span class="social-desc">Coming Soon</span>
+                        </a>
+                        <a class="social-card" href="#">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                            <span class="social-name">Blog</span>
+                            <span class="social-desc">Deep dives on AI for business</span>
+                        </a>
+                        <a class="social-card" href="#">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                            <span class="social-name">Email List</span>
+                            <span class="social-desc">Subscribe for insider updates</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Part B — Work With Us (TODO: replace #book-a-call with the live booking page URL) -->
             <div class="connect-hire" id="book-a-call">
                 <div class="container">
                     <p class="eyebrow">Work With Us</p>
