@@ -194,7 +194,7 @@
             background: linear-gradient(180deg, rgba(15, 23, 42, 0) 0%, var(--navy) 100%);
             pointer-events: none;
         }
-        .hero-inner { position: relative; z-index: 1; }
+        .hero-inner { position: relative; z-index: 1; width: 100%; min-width: 0; }
         .hero .logo-mark { margin-bottom: 64px; }
         .hero h1 {
             max-width: 1000px;
@@ -253,8 +253,10 @@
            ========================================================= */
         .reviews { background: var(--navy); padding: 80px 0 112px; }
         .reviews .eyebrow { display: block; text-align: center; margin-bottom: 36px; }
-        .review-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        /* 5 reviews: 3 on top, 2 centered below (6-col grid, each card spans 2) */
+        .review-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; }
         .review-card {
+            grid-column: span 2;
             display: flex;
             flex-direction: column;
             background: var(--card);
@@ -281,6 +283,8 @@
         }
         .reviewer-name { display: block; font-size: 15px; font-weight: 700; color: var(--white); line-height: 1.3; }
         .reviewer-role { display: block; font-size: 13px; color: var(--text-dim); line-height: 1.3; }
+        .review-card:nth-child(4) { grid-column: 2 / span 2; }
+        .review-card:nth-child(5) { grid-column: 4 / span 2; }
 
         /* =========================================================
            SECTION 4 — WHAT WE BUILD (LIGHT)
@@ -321,6 +325,13 @@
            SECTION 5 — ORIGIN STORY
            ========================================================= */
         .origin h2 { color: var(--white); }
+        .origin-grid { display: grid; grid-template-columns: 3fr 2fr; gap: 72px; align-items: center; }
+        .origin-photo { justify-self: center; width: 100%; max-width: 420px; }
+        .origin-photo img {
+            width: 100%;
+            border-radius: 16px;
+            filter: drop-shadow(0 0 28px rgba(7, 230, 222, 0.22)) drop-shadow(0 18px 36px rgba(0, 0, 0, 0.35));
+        }
         .origin-body p:not(.eyebrow) { font-size: 18px; line-height: 1.8; color: rgba(250, 250, 250, 0.8); }
         .origin-body p:not(.eyebrow) + p { margin-top: 22px; }
         .origin-body .closer { font-size: 21px; line-height: 1.55; font-weight: 700; color: var(--white); padding-left: 20px; border-left: 3px solid var(--turq); margin-top: 32px; }
@@ -349,6 +360,11 @@
         }
         .case-visual { position: relative; aspect-ratio: 16 / 9; background: var(--navy); overflow: hidden; }
         .case-card--featured .case-visual { aspect-ratio: auto; min-height: 360px; }
+        /* Full-width horizontal card, image on the right (zig-zag with the featured card) */
+        .case-card--wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1.15fr; }
+        .case-card--wide .case-visual { order: 2; aspect-ratio: auto; min-height: 340px; }
+        .case-card--wide .case-body { padding: 44px 44px; justify-content: center; }
+        .case-card--wide .case-link { margin-top: 0; }
         .browser-bar {
             position: absolute; top: 0; left: 0; right: 0;
             height: 30px;
@@ -378,12 +394,9 @@
         }
         .placeholder > * { position: relative; }
         .ph-saferhome { background-image: radial-gradient(circle at 28% 22%, rgba(7, 230, 222, 0.3) 0%, transparent 52%), linear-gradient(135deg, #000000 0%, #012b6e 65%, #011d4a 100%); }
-        .ph-sonali { background-image: radial-gradient(circle at 75% 80%, rgba(7, 230, 222, 0.24) 0%, transparent 55%), linear-gradient(160deg, #0F172A 0%, #1E293B 55%, #012b6e 100%); }
         .ph-name { font-size: clamp(26px, 3.2vw, 42px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
         .case-card:not(.case-card--featured) .ph-name { font-size: clamp(22px, 2.4vw, 30px); }
         .ph-tag { font-size: 11px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--turq); }
-        .ph-icons { display: flex; gap: 14px; color: var(--turq); opacity: 0.9; }
-        .ph-icons svg { width: 30px; height: 30px; }
         .featured-badge {
             position: absolute; left: 16px; bottom: 16px; z-index: 2;
             font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
@@ -533,6 +546,11 @@
            ========================================================= */
         @media (max-width: 1024px) {
             .review-grid { grid-template-columns: repeat(2, 1fr); }
+            .review-card, .review-card:nth-child(4) { grid-column: auto; }
+            .review-card:nth-child(5) { grid-column: 1 / -1; justify-self: center; max-width: calc(50% - 10px); }
+            .origin-grid { gap: 48px; }
+            .case-card--wide { grid-template-columns: 1fr; }
+            .case-card--wide .case-visual { order: 0; aspect-ratio: 16 / 9; min-height: 0; }
             .service-grid { grid-template-columns: repeat(2, 1fr); }
             .service-card, .service-card:nth-child(4) { grid-column: auto; }
             .service-card:nth-child(5) { grid-column: 1 / -1; justify-self: center; max-width: calc(50% - 12px); }
@@ -549,6 +567,9 @@
             .stat:nth-child(3) { border-left: none; }
             .product-grid { grid-template-columns: 1fr; }
             .case-grid { grid-template-columns: 1fr; }
+            /* Origin: photo stacks above the text */
+            .origin-grid { grid-template-columns: 1fr; gap: 40px; }
+            .origin-photo { order: -1; justify-self: start; max-width: 300px; }
         }
 
         @media (max-width: 640px) {
@@ -567,8 +588,8 @@
             .hero-sub { font-size: 16px; }
             .hero-title { font-size: 13px; margin: 24px auto 36px; }
             .hero-title strong { display: block; margin-bottom: 2px; }
-            .hero-title .sep-first { display: none; }
-            .hero-title .sep { margin: 0 5px; }
+            .hero-title .sep { display: none; }
+            .hero-title .nowrap { display: block; }
             .btn { padding: 16px 20px; }
             .case-card--featured .case-visual { aspect-ratio: 4 / 3; }
             .featured-badge { top: 42px; bottom: auto; left: 12px; }
@@ -590,7 +611,7 @@
                 scrollbar-width: thin;
                 scrollbar-color: rgba(7, 230, 222, 0.4) transparent;
             }
-            .review-card { flex: 0 0 84%; scroll-snap-align: center; }
+            .review-card, .review-card:nth-child(5) { flex: 0 0 84%; max-width: none; scroll-snap-align: center; }
 
             .service-grid { grid-template-columns: 1fr; gap: 16px; }
             .service-card:nth-child(5) { max-width: none; justify-self: stretch; }
@@ -601,7 +622,8 @@
             .origin-body p:not(.eyebrow) { font-size: 17px; }
             .origin-body .closer { font-size: 19px; }
 
-            .case-body, .case-card--featured .case-body { padding: 26px 24px 28px; }
+            .case-body, .case-card--featured .case-body, .case-card--wide .case-body { padding: 26px 24px 28px; }
+            .origin-photo { max-width: 240px; }
 
             .product-card { padding: 34px 24px 28px; }
             .growth { margin-top: 64px; }
@@ -698,10 +720,10 @@
                 <div class="review-grid">
                     <figure class="review-card">
                         <div class="stars" role="img" aria-label="5 out of 5 stars"></div>
-                        <blockquote>“David has a gift for making complex AI concepts feel accessible and actionable. His patience and dedication to helping others succeed is what sets him apart.”</blockquote>
+                        <blockquote>“I give David a 10 out of 10 for content, speed, and creativity, from the copy all the way to the banner he designed for me. In less than a week, the site was 95% done.”</blockquote>
                         <figcaption class="reviewer">
-                            <span class="avatar" aria-hidden="true">S</span>
-                            <span><span class="reviewer-name">Shahzaib</span><span class="reviewer-role">AI Developer</span></span>
+                            <span class="avatar" aria-hidden="true">J</span>
+                            <span><span class="reviewer-name">Joe Benner</span><span class="reviewer-role">JB Performance LLC</span></span>
                         </figcaption>
                     </figure>
                     <figure class="review-card">
@@ -714,11 +736,10 @@
                     </figure>
                     <figure class="review-card">
                         <div class="stars" role="img" aria-label="5 out of 5 stars"></div>
-                        <!-- TODO: Replace with Usman's testimonial pull quote when provided -->
-                        <blockquote class="pending">Testimonial coming soon.</blockquote>
+                        <blockquote>“David introduced me to the real potential of AI, advanced prompting, AI agents, and building automated workflows. Through his guidance, I discovered how tools like Claude and ChatGPT could help me build things I previously thought required an entire development team.”</blockquote>
                         <figcaption class="reviewer">
                             <span class="avatar" aria-hidden="true">U</span>
-                            <span><span class="reviewer-name">Usman</span><span class="reviewer-role">Virtual Assistant</span></span>
+                            <span><span class="reviewer-name">Usman</span><span class="reviewer-role">Digital Business Builder</span></span>
                         </figcaption>
                     </figure>
                     <figure class="review-card">
@@ -726,7 +747,15 @@
                         <blockquote>“I came in without a clear business idea. Using the system, I validated my concept, assembled a development team, and launched mobile apps and a web app. We're now in go-to-market launch phase.”</blockquote>
                         <figcaption class="reviewer">
                             <span class="avatar" aria-hidden="true">S</span>
-                            <span><span class="reviewer-name">Sonali</span><span class="reviewer-role">Founder</span></span>
+                            <span><span class="reviewer-name">Sonali</span><span class="reviewer-role">Founder · SaferHome.ai</span></span>
+                        </figcaption>
+                    </figure>
+                    <figure class="review-card">
+                        <div class="stars" role="img" aria-label="5 out of 5 stars"></div>
+                        <blockquote>“David has a gift for making complex AI concepts feel accessible and actionable. His patience and dedication to helping others succeed is what sets him apart.”</blockquote>
+                        <figcaption class="reviewer">
+                            <span class="avatar" aria-hidden="true">S</span>
+                            <span><span class="reviewer-name">Shahzaib</span><span class="reviewer-role">AI Developer</span></span>
                         </figcaption>
                     </figure>
                 </div>
@@ -785,7 +814,7 @@
                     <div class="paths-grid">
                         <div class="path">
                             <a href="#start-here" class="btn btn-primary btn-block">Start Building Yourself&nbsp;→</a>
-                            <p>Get your AI business playbook and agent tools for $37</p>
+                            <p>Get your AI business playbook and agent tools for $97</p>
                         </div>
                         <div class="path">
                             <a href="#book-a-call" class="btn btn-outline btn-block">Let's Build It Together&nbsp;→</a>
@@ -798,12 +827,8 @@
 
         <!-- ================= SECTION 5 — ORIGIN STORY ================= -->
         <section class="section section-radial origin" id="origin">
-            <div class="container">
-                <!-- PHOTO PLACEHOLDER: When a professional photo of David is available, convert this block
-                     to a 60/40 grid (text left, photo right on desktop; photo above text on mobile).
-                     Suggested markup: <img src="images/david-kunzelman.jpg" alt="David Kunzelman, Founder of Fast Track GenAI"
-                     style="width:300px;border-radius:16px;border:2px solid #07E6DE;"> -->
-                <div class="narrow origin-body">
+            <div class="container origin-grid">
+                <div class="origin-body">
                     <p class="eyebrow">The Origin</p>
                     <h2>Why I Built This</h2>
                     <div class="accent-line accent-line--left" aria-hidden="true"></div>
@@ -814,6 +839,9 @@
                     <p class="closer">This isn't theory. I build alongside every person I work with.</p>
                     <p class="signature">— <strong>David Kunzelman</strong>, Founder, Fast Track GenAI™</p>
                 </div>
+                <figure class="origin-photo">
+                    <img src="images/dave-kunzelman.webp" alt="David Kunzelman, Founder of Fast Track GenAI" width="500" height="500" loading="lazy">
+                </figure>
             </div>
         </section>
 
@@ -827,7 +855,7 @@
                 </div>
 
                 <div class="case-grid">
-                    <!-- Featured: SaferHome.ai (TODO: swap placeholder for a real screenshot when available) -->
+                    <!-- Featured: SaferHome.ai — Sonali's build (TODO: swap placeholder for a real screenshot when available) -->
                     <article class="case-card case-card--featured">
                         <div class="case-visual">
                             <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>saferhome.ai</span></div>
@@ -840,13 +868,13 @@
                         <div class="case-body">
                             <p class="case-type">Full-Stack AI-Powered SaaS Platform</p>
                             <h3>SaferHome.ai</h3>
-                            <p class="case-desc">A property intelligence platform featuring storm resilience scoring, AI photo verification, insurance analysis, grant navigation, a contractor marketplace, and professional tools for realtors and inspectors.</p>
-                            <p class="case-outcome">Live production SaaS with real users. Built from concept to deployed platform.</p>
+                            <p class="case-desc">Sonali came to Fast Track GenAI without a clear business idea. Using the Business Launchpad, she validated her concept, assembled a development team, and built SaferHome.ai — a full AI-powered property intelligence platform featuring storm resilience scoring, AI photo verification, insurance analysis, grant navigation, and a contractor marketplace.</p>
+                            <p class="case-outcome">From no idea to live production SaaS — now in go-to-market launch phase.</p>
                             <a class="case-link" href="https://www.saferhome.ai/" target="_blank" rel="noopener">Visit SaferHome.ai&nbsp;→</a>
                         </div>
                     </article>
 
-                    <article class="case-card">
+                    <article class="case-card case-card--wide">
                         <div class="case-visual">
                             <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>JB Performance LLC</span></div>
                             <img src="images/webapp-builds/jb-performance.jpg" alt="JB Performance LLC custom website homepage" width="1968" height="1262" loading="lazy">
@@ -857,25 +885,6 @@
                             <p class="case-desc">Custom-built website for a performance automotive shop — not a template, not a theme — with integrated AI features.</p>
                             <p class="case-outcome">Live custom site replacing a generic template.</p>
                             <a class="case-link" href="case-study-jb-performance.html">View Case Study&nbsp;→</a>
-                        </div>
-                    </article>
-
-                    <article class="case-card">
-                        <div class="case-visual">
-                            <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>Founder Success Story</span></div>
-                            <div class="placeholder ph-sonali" role="img" aria-label="From Idea to Launch project visual">
-                                <span class="ph-icons" aria-hidden="true">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg>
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
-                                </span>
-                                <span class="ph-name">From Idea to Launch</span>
-                            </div>
-                        </div>
-                        <div class="case-body">
-                            <p class="case-type">Business Launchpad Success Story</p>
-                            <h3>From Idea to Launch</h3>
-                            <p class="case-desc">Came in without a clear business idea. Used the Business Launchpad system to validate her concept, assemble a development team, and launch mobile apps and a web app.</p>
-                            <p class="case-outcome">Now in go-to-market launch phase.</p>
                         </div>
                     </article>
                 </div>
@@ -903,8 +912,7 @@
                             <li>AI agents connect to ChatGPT, Claude, Gemini, Grok, Perplexity, and more</li>
                         </ul>
                         <div class="price">
-                            <p class="price-line">Starting at <strong>$37</strong></p>
-                            <span class="price-note">Standard price: $97</span>
+                            <p class="price-line">Just <strong>$97</strong></p>
                         </div>
                         <a href="business-launchpad.html" class="btn btn-primary btn-block">Get the Business Launchpad&nbsp;→</a>
                     </article>
@@ -935,7 +943,7 @@
                             <span class="tier-num">Tier 1</span>
                             <span class="tier-name">Business Launchpad</span>
                             <span class="tier-desc">Validate &amp; Launch</span>
-                            <span class="tier-entry">Starting at $37</span>
+                            <span class="tier-entry">$97</span>
                         </li>
                         <li class="tier tier--active">
                             <span class="tier-num">Tier 2</span>
@@ -1034,9 +1042,7 @@
                 <span class="logo-mark logo-mark--footer"><img src="images/ftg-logo-light.png" alt="Fast Track GenAI" width="4369" height="855" loading="lazy"><span class="reg" aria-hidden="true">®</span></span>
             </a>
             <p class="footer-contact">
-                <a href="mailto:david@fasttrackgenai.com">david@fasttrackgenai.com</a>
-                <span class="dot-sep" aria-hidden="true">·</span>
-                <a href="tel:+19256280585">1(925) 628-0585</a>
+                <a href="mailto:info@fasttrackgenai.com">info@fasttrackgenai.com</a>
             </p>
             <p class="footer-links">
                 <a href="#">Privacy Policy</a>
