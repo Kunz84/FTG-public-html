@@ -365,6 +365,9 @@
         .case-card--wide .case-visual { order: 2; aspect-ratio: auto; min-height: 340px; }
         .case-card--wide .case-body { padding: 44px 44px; justify-content: center; }
         .case-card--wide .case-link { margin-top: 0; }
+        /* Wide card, image on the left — continues the zig-zag (featured left, JB right, Dexter left) */
+        .case-card--flip { grid-template-columns: 1.15fr 1fr; }
+        .case-card--flip .case-visual { order: 0; }
         .browser-bar {
             position: absolute; top: 0; left: 0; right: 0;
             height: 30px;
@@ -393,6 +396,9 @@
         .case-link { margin-top: auto; padding-top: 24px; font-size: 15.5px; font-weight: 700; color: var(--cta-ink); text-decoration: none; align-self: flex-start; transition: color 0.2s ease; }
         .case-card--featured .case-link { margin-top: 0; }
         .case-link:hover { color: var(--cta); text-decoration: underline; text-underline-offset: 4px; }
+        /* Two CTA links side by side (wraps on narrow screens) */
+        .case-links { display: flex; flex-wrap: wrap; gap: 8px 28px; padding-top: 24px; }
+        .case-links .case-link { padding-top: 0; margin-top: 0; }
 
         /* =========================================================
            SECTION 7 — PRODUCTS
@@ -862,6 +868,23 @@
                             <p class="case-desc">Custom-built website for a performance automotive shop — not a template, not a theme — with integrated AI features.</p>
                             <p class="case-outcome">Live custom site replacing a generic template.</p>
                             <a class="case-link" href="case-study-jb-performance.html">View Case Study&nbsp;→</a>
+                        </div>
+                    </article>
+
+                    <article class="case-card case-card--wide case-card--flip">
+                        <div class="case-visual">
+                            <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>dexter-salaverria.com</span></div>
+                            <img src="images/webapp-builds/dexter.jpg" alt="Dexter Salaverria custom racing website homepage — Road Racer #81 championship credentials" width="1962" height="1316" loading="lazy">
+                        </div>
+                        <div class="case-body">
+                            <p class="case-type">Custom AI-Integrated Website</p>
+                            <h3>Dexter Salaverria</h3>
+                            <p class="case-desc">Built using AI integration connections from Dexter's social media, YouTube channel, and MotoAmerica racing results to create a fully custom website showcasing his professional racing career and achievements.</p>
+                            <p class="case-outcome">Live custom site with AI-powered content integration.</p>
+                            <div class="case-links">
+                                <a class="case-link" href="https://dexter-salaverria.com/" target="_blank" rel="noopener">Visit Site&nbsp;→</a>
+                                <a class="case-link" href="case-study-dexter-salaverria.html">View Case Study&nbsp;→</a>
+                            </div>
                         </div>
                     </article>
                 </div>
