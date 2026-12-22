@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GenAI Builders Club: 6-Month Pass | Fast Track GenAI</title>
+<meta name="description" content="Join the GenAI Builders Club and learn to build custom AI agents for your specific business needs. Six months of live coaching, community support, updates and the full Business Accelerator agent suite for $397.">
+<!--
+  MOCKUP FOR GHL IMPLEMENTATION: GenAI Builders Club, 6-Month Pass, HOMEPAGE ENTRY variant.
+  Linked from the "Join the Builders Club" button on home.html.
+  Source copy: https://fasttrackgenai.com/builders-club-6-month (that live page stays as it is for the post-purchase flow).
+
+  NOTES FOR HAMAD
+  1. COACHING CADENCE, PLEASE PICK ONE. The live page says "weekly" coaching in the value stack
+     ("Live Weekly Coaching Calls", "Weekly live sessions") and "monthly" coaching in two other places
+     (the AI User vs AI Builder table and the "With Builders Club" list). home.html also says monthly.
+     This mockup says "live coaching" with no cadence. Search this file for "COACHING CADENCE" to find each spot.
+  2. PRICING: $397 for the first 6 months, then $97/mo. Use the standard rate only on this page.
+  3. AI AGENT BUILDER is $297 here. The live page splits it into Agent Builder ($149) and Agent Training ($148).
+     Training is folded into the Agent Builder item, so do not add it back as its own priced line or the
+     $2,190 total will no longer add up.
+  4. REMOVED because they only make sense right after a Launchpad purchase: the confirmation banner, the
+     Step 1 / Step 2 strip, the "You just secured the strategic framework" line, and the "No thanks" decline links.
+  5. CHECKOUT: every button points to #checkout. Put the real GHL order form in the placeholder box there.
+-->
+<link rel="icon" type="image/x-icon" href="images/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: { navy: '#0A1628', navy2: '#0F2140', navy3: '#132A4F', turq: '#07E6DE', emer: '#10B981', sub: '#E5E7EB' },
+    fontFamily: { sans: ['-apple-system','BlinkMacSystemFont','"Segoe UI"','Roboto','"Helvetica Neue"','Arial','sans-serif'] }
+  } } }
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  h1 span, h2, h3, .btn-turq span { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  .btn-turq { background:#07E6DE; color:#0A1628; transition: box-shadow .25s, transform .25s; }
+  .btn-turq:hover { box-shadow: 0 0 28px rgba(7,230,222,.55); transform: translateY(-1px); }
+  .card { background: linear-gradient(180deg, rgba(19,42,79,.55), rgba(15,33,64,.55)); border:1px solid rgba(148,163,184,.16); }
+  .eyebrow { letter-spacing: .22em; }
+  .grid-bg { background-image: linear-gradient(rgba(7,230,222,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(7,230,222,.045) 1px, transparent 1px); background-size: 56px 56px; }
+  a:focus-visible, summary:focus-visible { outline: 3px solid #07E6DE; outline-offset: 4px; border-radius: 6px; }
+  summary::-webkit-details-marker { display: none; }
+
+  .ticks li { position: relative; padding-left: 30px; }
+  .ticks li::before { content: "\f00c"; font-family: "Font Awesome 6 Free"; font-weight: 900; position: absolute; left: 0; top: 0; font-size: .85em; color: #10B981; }
+  .crosses li { position: relative; padding-left: 30px; }
+  .crosses li::before { content: "\f00d"; font-family: "Font Awesome 6 Free"; font-weight: 900; position: absolute; left: 2px; top: 0; font-size: .9em; color: #94A3B8; }
+
+  .cmp { width: 100%; border-collapse: collapse; text-align: left; }
+  .cmp th, .cmp td { padding: 18px 24px; vertical-align: top; }
+  .cmp tbody tr { border-top: 1px solid rgba(148,163,184,.16); }
+  .cmp .win { background: rgba(7,230,222,.07); }
+  @media (max-width: 640px) {
+    .cmp th, .cmp td { padding: 14px 10px; }
+    .cmp-stack thead tr, .cmp-stack tbody tr { display: grid; grid-template-columns: 1fr 1fr; }
+    .cmp-stack thead td { display: none; }
+    .cmp-stack tbody th { grid-column: 1 / -1; padding-bottom: 0; }
+    .cmp-stack .win { background: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn-turq { transition: none; } }
+</style>
+</head>
+<body class="bg-navy font-sans text-white antialiased">
+
+<!-- ============ 1. NAV ============ -->
+<header class="bg-[#081222] border-b border-white/5 relative z-20">
+  <nav class="max-w-[1440px] mx-auto px-5 sm:px-8 xl:px-12 h-[72px] xl:h-[88px] flex items-center justify-between">
+    <a href="home.html"><img src="images/ftg-logo-light.png" alt="Fast Track GenAI" class="h-[42px] xl:h-[50px] w-auto"></a>
+    <ul class="hidden xl:flex items-center gap-9 text-[16px] font-medium text-sub">
+      <li><a href="home.html" class="hover:text-turq">Home</a></li>
+      <li><a href="#" class="hover:text-turq">Bio</a></li>
+      <li><a href="#" class="hover:text-turq">Mission</a></li>
+      <li><a href="#" class="hover:text-turq">Get Started</a></li>
+      <li><a href="#" class="hover:text-turq">The System</a></li>
+      <li><a href="webapp-builds.html" class="hover:text-turq">Website &amp; Web App Builds</a></li>
+      <li><a href="#" class="hover:text-turq">Materials</a></li>
+      <li><a href="#" class="hover:text-turq">Contact Us</a></li>
+    </ul>
+    <!-- Phone / tablet menu -->
+    <details class="xl:hidden">
+      <summary class="list-none cursor-pointer w-11 h-11 flex items-center justify-center rounded-lg border border-white/15 text-[18px]" aria-label="Menu"><i class="fa-solid fa-bars" aria-hidden="true"></i></summary>
+      <ul class="absolute left-0 right-0 top-full bg-[#081222] border-b border-white/10 px-5 sm:px-8 py-4 text-[17px] font-medium text-sub shadow-2xl">
+        <li><a href="home.html" class="block py-3 hover:text-turq">Home</a></li>
+        <li><a href="#" class="block py-3 hover:text-turq">Bio</a></li>
+        <li><a href="#" class="block py-3 hover:text-turq">Mission</a></li>
+        <li><a href="#" class="block py-3 hover:text-turq">Get Started</a></li>
+        <li><a href="#" class="block py-3 hover:text-turq">The System</a></li>
+        <li><a href="webapp-builds.html" class="block py-3 hover:text-turq">Website &amp; Web App Builds</a></li>
+        <li><a href="#" class="block py-3 hover:text-turq">Materials</a></li>
+        <li><a href="#" class="block py-3 hover:text-turq">Contact Us</a></li>
+      </ul>
+    </details>
+  </nav>
+</header>
+
+<main>
+
+<!-- ============ 2. HEADLINE + VSL ============ -->
+<section class="relative overflow-hidden bg-gradient-to-b from-navy via-navy2 to-navy3">
+  <div class="absolute inset-0 grid-bg"></div>
+  <div class="relative max-w-[1120px] mx-auto px-5 sm:px-8 pt-12 sm:pt-[72px] pb-16 sm:pb-[110px] text-center">
+    <h1 class="font-extrabold tracking-tight">
+      <span class="block text-[31px] sm:text-[42px] lg:text-[52px] leading-[1.14]">Join the GenAI Builders Club and learn to build custom AI agents for <span class="text-turq">YOUR</span> specific business needs.</span>
+      <span class="block mt-5 sm:mt-6 max-w-[820px] mx-auto text-[19px] sm:text-[24px] leading-[1.45] font-medium tracking-normal text-sub">Plus, get live coaching, community support, and monthly updates.</span>
+    </h1>
+
+    <!-- VSL PLACEHOLDER: replace this whole block with the GHL video element (16:9) when the video is ready. -->
+    <div class="mt-10 sm:mt-14 max-w-[960px] mx-auto aspect-video rounded-xl border border-white/10 bg-[#0B101C] shadow-[0_40px_90px_-30px_rgba(0,0,0,.85)] flex flex-col items-center justify-center px-6">
+      <span class="w-14 h-14 sm:w-24 sm:h-24 rounded-full bg-emer flex items-center justify-center text-navy text-[20px] sm:text-[34px]" aria-hidden="true"><i class="fa-solid fa-play ml-1"></i></span>
+      <p class="mt-4 sm:mt-7 text-[26px] sm:text-[48px] font-extrabold leading-tight">Video Coming Soon</p>
+      <p class="mt-1 sm:mt-3 text-[14px] sm:text-[19px] text-gray-400">We're putting the finishing touches on this video.</p>
+    </div>
+
+    <p class="mt-10 sm:mt-14 text-[21px] sm:text-[26px] font-bold">Join the Builders Club — $397 for 6 months</p>
+    <a href="#checkout" class="btn-turq mt-6 inline-block w-full sm:w-auto rounded-xl px-6 sm:px-12 py-4">
+      <span class="block text-[18px] sm:text-[21px] font-extrabold">Yes! Give Me the 6-Month Deal</span>
+      <span class="block mt-1 text-[14px] sm:text-[15px] font-semibold">One Payment: $397 <span class="inline-block">(6 Months Prepaid, Save $185)</span></span>
+    </a>
+    <p class="mt-4 text-[15px] text-gray-400">Membership continues at $97/mo after 6 months. Cancel anytime.</p>
+  </div>
+</section>
+
+<!-- ============ 3. USING AI vs OWNING AI ============ -->
+<!-- The live page opens this section with a line congratulating the visitor on a Launchpad purchase. Removed here. -->
+<section class="bg-navy py-16 sm:py-[110px]">
+  <div class="max-w-[1120px] mx-auto px-5 sm:px-8">
+    <div class="text-center max-w-[840px] mx-auto">
+      <h2 class="text-[31px] sm:text-[46px] font-extrabold leading-tight">The Difference Between Using AI… and Owning AI</h2>
+      <p class="mt-6 text-[18px] sm:text-[20px] leading-relaxed text-sub">Here's the truth most people learn the hard way: strategy without building capability is just theory.</p>
+      <p class="mt-4 text-[18px] sm:text-[20px] leading-relaxed text-sub">The businesses winning with AI right now aren't the ones using pre-built tools. They're the ones building custom solutions tailored to their exact needs.</p>
+    </div>
+
+    <h3 class="mt-14 text-center text-[22px] sm:text-[26px] font-bold">Which Has the Bigger Competitive Advantage?</h3>
+    <div class="mt-7 card rounded-2xl overflow-hidden">
+      <table class="cmp cmp-stack text-[15px] sm:text-[17px] leading-relaxed">
+        <thead>
+          <tr>
+            <td class="sm:w-[20%]"></td>
+            <th scope="col" class="sm:w-[38%] text-[18px] sm:text-[20px] font-bold text-gray-400">AI User</th>
+            <th scope="col" class="win text-[18px] sm:text-[20px] font-bold text-turq">AI Builder</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row" class="font-bold">Tools</th><td class="text-gray-400">Relies on pre-built, generic tools</td><td class="win">Creates custom agents for specific needs</td></tr>
+          <tr><th scope="row" class="font-bold">Problems</th><td class="text-gray-400">Waits for someone else to solve them</td><td class="win">Builds tailored solutions on demand</td></tr>
+          <tr><th scope="row" class="font-bold">Control</th><td class="text-gray-400">Dependent on third-party platforms</td><td class="win">Full ownership and expert-level control</td></tr>
+          <!-- COACHING CADENCE (1 of 3): the live page says "MONTHLY coaching + cutting-edge updates" here, but WEEKLY in the value stack below. Hamad: pick one and use it everywhere. -->
+          <tr><th scope="row" class="font-bold">Updates</th><td class="text-gray-400">Falls behind as AI evolves</td><td class="win">Live coaching + cutting-edge updates</td></tr>
+          <tr><th scope="row" class="font-bold">Network</th><td class="text-gray-400">Builds alone, figures it out solo</td><td class="win">Backed by a community of active builders</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="mt-12 text-center">
+      <p class="text-[20px] sm:text-[24px] font-bold">The Builders Club turns you from consumer to creator.</p>
+      <a href="#checkout" class="btn-turq mt-7 inline-block w-full sm:w-auto rounded-xl px-6 sm:px-12 py-4">
+        <span class="block text-[18px] sm:text-[21px] font-extrabold">Yes! Give Me the 6-Month Deal</span>
+        <span class="block mt-1 text-[14px] sm:text-[15px] font-semibold">One Payment: $397 <span class="inline-block">(6 Months Prepaid, Save $185)</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. VALUE STACK: MEMBERSHIP ============ -->
+<!-- Existing product art (images/business-launchpad-thank-you/builders-club-product.webp) is not used: it has "Weekly Coaching Sessions" baked into the image. -->
+<section id="whats-inside" class="bg-gradient-to-b from-navy2 to-navy py-16 sm:py-[110px]">
+  <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
+    <div class="text-center max-w-[900px] mx-auto">
+      <h2 class="text-[31px] sm:text-[46px] font-extrabold leading-tight">What's Inside the GenAI Builders Club</h2>
+      <p class="mt-6 text-[18px] sm:text-[20px] text-sub">Works inside the AI you already use. Connect in minutes.</p>
+      <ul class="mt-6 flex flex-wrap justify-center gap-3 text-[15px] font-semibold text-sub">
+        <li class="rounded-full border border-white/15 px-4 py-2">ChatGPT</li>
+        <li class="rounded-full border border-white/15 px-4 py-2">Claude</li>
+        <li class="rounded-full border border-white/15 px-4 py-2">Gemini</li>
+        <li class="rounded-full border border-white/15 px-4 py-2">Grok</li>
+        <li class="rounded-full border border-white/15 px-4 py-2">Perplexity</li>
+        <li class="px-2 py-2 text-gray-400">+ many more</li>
+      </ul>
+    </div>
+
+    <div class="mt-14 space-y-5">
+
+      <article class="card rounded-2xl p-6 sm:p-9 grid lg:grid-cols-[1fr_380px] gap-7 lg:gap-12">
+        <div>
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <i class="fa-solid fa-robot text-turq text-[24px]" aria-hidden="true"></i>
+            <h3 class="text-[23px] sm:text-[26px] font-bold leading-tight">AI Agent Builder</h3>
+            <span class="rounded-full bg-emer/10 border border-emer/40 text-emer text-[15px] font-bold px-3 py-1">$297 value</span>
+          </div>
+          <p class="mt-4 text-[17px] sm:text-[18px] leading-relaxed text-sub">Learn to build custom agents for any business use case, no coding required. A step-by-step design framework takes you from concept to working agent, and live training calls are recorded and saved in your member account.</p>
+        </div>
+        <ul class="ticks space-y-3 text-[16px] leading-relaxed text-sub lg:self-center">
+          <li>Custom agents for sales, marketing, operations, support</li>
+          <li>Practical templates you can deploy immediately</li>
+          <li>No technical background needed</li>
+          <li>Full library of past training calls with AI meeting notes</li>
+        </ul>
+      </article>
+
+      <!-- COACHING CADENCE (2 of 3): the live page says "Live WEEKLY Coaching Calls" and "WEEKLY live sessions" here, but MONTHLY in the comparison table and the "With Builders Club" list. Hamad: pick one and use it everywhere. -->
+      <article class="card rounded-2xl p-6 sm:p-9 grid lg:grid-cols-[1fr_380px] gap-7 lg:gap-12">
+        <div>
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <i class="fa-solid fa-headset text-turq text-[24px]" aria-hidden="true"></i>
+            <h3 class="text-[23px] sm:text-[26px] font-bold leading-tight">Live Coaching</h3>
+            <span class="rounded-full bg-emer/10 border border-emer/40 text-emer text-[15px] font-bold px-3 py-1">$594 value</span>
+            <span class="text-[15px] text-gray-400">6 months at $99/mo</span>
+          </div>
+          <p class="mt-4 text-[17px] sm:text-[18px] leading-relaxed text-sub">Direct access to expert guidance — not pre-recorded videos, not AI chatbots. Real humans who've built successful AI systems answering YOUR specific questions.</p>
+        </div>
+        <ul class="ticks space-y-3 text-[16px] leading-relaxed text-sub lg:self-center">
+          <li>Live coaching sessions</li>
+          <li>Real-time solutions to your business challenges</li>
+          <li>Bring any project, get immediate feedback</li>
+        </ul>
+      </article>
+
+      <article class="card rounded-2xl p-6 sm:p-9 grid lg:grid-cols-[1fr_380px] gap-7 lg:gap-12">
+        <div>
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <i class="fa-solid fa-users text-turq text-[24px]" aria-hidden="true"></i>
+            <h3 class="text-[23px] sm:text-[26px] font-bold leading-tight">Private Community</h3>
+            <span class="rounded-full bg-emer/10 border border-emer/40 text-emer text-[15px] font-bold px-3 py-1">$197 value</span>
+          </div>
+          <p class="mt-4 text-[17px] sm:text-[18px] leading-relaxed text-sub">You're not building alone. Connect with other builders who are implementing AI right now — share progress, troubleshoot together, celebrate wins.</p>
+        </div>
+        <ul class="ticks space-y-3 text-[16px] leading-relaxed text-sub lg:self-center">
+          <li>24/7 access to the community</li>
+          <li>Shared problem-solving and peer feedback</li>
+          <li>Collaboration opportunities with other builders</li>
+        </ul>
+      </article>
+
+      <article class="card rounded-2xl p-6 sm:p-9 grid lg:grid-cols-[1fr_380px] gap-7 lg:gap-12">
+        <div>
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <i class="fa-solid fa-diagram-project text-turq text-[24px]" aria-hidden="true"></i>
+            <h3 class="max-sm:w-[calc(100%-48px)] text-[23px] sm:text-[26px] font-bold leading-tight">Business Automation Blueprint</h3>
+            <span class="rounded-full bg-emer/10 border border-emer/40 text-emer text-[15px] font-bold px-3 py-1">$197 value</span>
+          </div>
+          <p class="mt-4 text-[17px] sm:text-[18px] leading-relaxed text-sub">A multi-phase framework for building AI agents that handle your core business operations.</p>
+        </div>
+        <ul class="ticks space-y-3 text-[16px] leading-relaxed text-sub lg:self-center">
+          <li>Content operations system</li>
+          <li>Sales page creation agents</li>
+          <li>Email sequence automation</li>
+          <li>Social media publishing workflows</li>
+          <li>Agent architecture and workflows</li>
+          <li>Agent-building coaching integration</li>
+        </ul>
+      </article>
+
+      <article class="card rounded-2xl p-6 sm:p-9 grid lg:grid-cols-[1fr_380px] gap-7 lg:gap-12">
+        <div>
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <i class="fa-solid fa-arrows-rotate text-turq text-[24px]" aria-hidden="true"></i>
+            <h3 class="text-[23px] sm:text-[26px] font-bold leading-tight">Blueprint Updates</h3>
+            <span class="rounded-full bg-emer/10 border border-emer/40 text-emer text-[15px] font-bold px-3 py-1">$174 value</span>
+            <span class="text-[15px] text-gray-400">6 months at $29/mo</span>
+          </div>
+          <p class="mt-4 text-[17px] sm:text-[18px] leading-relaxed text-sub">AI moves fast. We keep you current with fresh strategies, new agent templates, and evolving best practices.</p>
+        </div>
+        <ul class="ticks space-y-3 text-[16px] leading-relaxed text-sub lg:self-center">
+          <li>Latest AI advancement breakdowns</li>
+          <li>New agent templates and frameworks</li>
+          <li>Updated best practices as the landscape evolves</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. VALUE STACK: BUSINESS ACCELERATOR (7 AGENTS) ============ -->
+<section id="agents" class="bg-[#081222] py-16 sm:py-[110px]">
+  <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
+    <div class="text-center max-w-[900px] mx-auto">
+      <p class="text-[17px] sm:text-[19px] font-bold text-turq">🎁 Plus, your free bonus</p>
+      <h2 class="mt-3 text-[31px] sm:text-[46px] font-extrabold leading-tight">The Full Business Accelerator Agent Suite</h2>
+      <p class="mt-5 text-[20px] sm:text-[22px] font-bold">Normally $731. <span class="text-emer">FREE with your Builders Club membership.</span></p>
+      <p class="mt-5 text-[18px] sm:text-[20px] leading-relaxed text-sub">While you're learning to build custom agents, you shouldn't have to wait to see results. That's why we're including the complete Business Accelerator — 6 specialized AI agents + 1 bonus agent — ready to deploy from Day 1.</p>
+    </div>
+
+    <h3 class="mt-14 text-center text-[22px] sm:text-[26px] font-bold">Your Complete AI Workforce (7 Agents)</h3>
+    <div class="mt-8 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <article class="card rounded-2xl p-7 flex flex-col">
+        <p class="text-[15px] font-bold text-turq">Agent 01</p>
+        <h4 class="mt-1 text-[22px] font-bold leading-tight">Strategy Master</h4>
+        <p class="mt-3 text-[17px] font-semibold leading-snug">Turn Uncertainty Into Confident Next Moves</p>
+        <p class="mt-3 text-[16px] leading-relaxed text-sub flex-1">Stop second-guessing every business decision. This agent analyzes your situation, weighs options, and delivers clear strategic recommendations.</p>
+        <p class="mt-5 text-[16px] font-semibold text-emer">Decision-making goes from days to minutes.</p>
+      </article>
+      <article class="card rounded-2xl p-7 flex flex-col">
+        <p class="text-[15px] font-bold text-turq">Agent 02</p>
+        <h4 class="mt-1 text-[22px] font-bold leading-tight">Project Execution Planner</h4>
+        <p class="mt-3 text-[17px] font-semibold leading-snug">Transform Big Goals Into Actionable Roadmaps</p>
+        <p class="mt-3 text-[16px] leading-relaxed text-sub flex-1">Feed it your goals. Get back a structured, day-by-day execution plan with milestones, dependencies, and deadlines mapped out.</p>
+        <p class="mt-5 text-[16px] font-semibold text-emer">Your first 90-day plan built in one session.</p>
+      </article>
+      <article class="card rounded-2xl p-7 flex flex-col">
+        <p class="text-[15px] font-bold text-turq">Agent 03</p>
+        <h4 class="mt-1 text-[22px] font-bold leading-tight">Daily Scheduler</h4>
+        <p class="mt-3 text-[17px] font-semibold leading-snug">Stop Letting Urgent Tasks Crowd Out Important Ones</p>
+        <p class="mt-3 text-[16px] leading-relaxed text-sub flex-1">This agent manages your daily priorities, time-blocks your calendar, and ensures high-impact work gets done first.</p>
+        <p class="mt-5 text-[16px] font-semibold text-emer">Reclaim 2+ hours daily.</p>
+      </article>
+      <article class="card rounded-2xl p-7 flex flex-col">
+        <p class="text-[15px] font-bold text-turq">Agent 04</p>
+        <h4 class="mt-1 text-[22px] font-bold leading-tight">Finance Strategist</h4>
+        <p class="mt-3 text-[17px] font-semibold leading-snug">See Where Your Money Goes Before It Disappears</p>
+        <p class="mt-3 text-[16px] leading-relaxed text-sub flex-1">Get CFO-level financial analysis — cash flow projections, expense tracking, budget optimization — without the six-figure salary.</p>
+        <p class="mt-5 text-[16px] font-semibold text-emer">CFO-level insight without the cost.</p>
+      </article>
+      <article class="card rounded-2xl p-7 flex flex-col">
+        <p class="text-[15px] font-bold text-turq">Agent 05</p>
+        <h4 class="mt-1 text-[22px] font-bold leading-tight">Problem Solver</h4>
+        <p class="mt-3 text-[17px] font-semibold leading-snug">Stop Spinning Wheels on Problems Already Solved</p>
+        <p class="mt-3 text-[16px] leading-relaxed text-sub flex-1">Describe your business challenge. This agent cross-references proven frameworks and delivers actionable solutions.</p>
+        <p class="mt-5 text-[16px] font-semibold text-emer">Problems that took weeks now solved in a conversation.</p>
+      </article>
+      <article class="card rounded-2xl p-7 flex flex-col">
+        <p class="text-[15px] font-bold text-turq">Agent 06</p>
+        <h4 class="mt-1 text-[22px] font-bold leading-tight">Business Plan Builder</h4>
+        <p class="mt-3 text-[17px] font-semibold leading-snug">Create Investor-Ready Documents in Hours, Not Weeks</p>
+        <p class="mt-3 text-[16px] leading-relaxed text-sub flex-1">Whether for funding, partnerships, or internal clarity — generate professional business plans with financials, market analysis, and strategy.</p>
+        <p class="mt-5 text-[16px] font-semibold text-emer">First draft in under 2 hours.</p>
+      </article>
+      <article class="card rounded-2xl p-7 md:col-span-2 lg:col-span-3 lg:grid lg:grid-cols-[1fr_1.6fr] lg:gap-12 lg:items-center" style="border-color:rgba(16,185,129,.5)">
+        <div>
+          <p class="text-[15px] font-bold text-emer">Bonus agent</p>
+          <h4 class="mt-1 text-[22px] font-bold leading-tight">Copywriting Style Guide Wizard</h4>
+          <p class="mt-3 text-[17px] font-semibold leading-snug">Ensure Every AI Output Sounds Authentically You</p>
+        </div>
+        <div>
+          <p class="mt-3 lg:mt-0 text-[16px] leading-relaxed text-sub">Train this agent on your brand voice so all AI-generated content maintains your tone, style, and messaging consistency.</p>
+          <p class="mt-4 text-[16px] font-semibold text-emer">Your brand voice enforcer for copy consistency.</p>
+        </div>
+      </article>
+    </div>
+
+    <p class="mt-10 max-w-[820px] mx-auto text-center text-[17px] leading-relaxed text-sub">They connect to ChatGPT, Claude, Gemini, Grok, Perplexity, and many more in just a few minutes, so they work inside the AI you already use.</p>
+    <p class="mt-3 max-w-[820px] mx-auto text-center text-[14px] leading-relaxed text-gray-400">Connects through the Fast Track GenAI MCP server · Uses your own AI account · Perplexity requires a paid plan · Availability varies by platform and region.</p>
+  </div>
+</section>
+
+<!-- ============ 6. TOTAL VALUE ============ -->
+<section id="total-value" class="bg-navy py-16 sm:py-[110px]">
+  <div class="max-w-[820px] mx-auto px-5 sm:px-8 text-center">
+    <h2 class="text-[31px] sm:text-[46px] font-extrabold leading-tight">Everything You Get, Added Up</h2>
+    <div class="mt-10 card rounded-2xl overflow-hidden">
+      <table class="cmp text-[16px] sm:text-[18px]">
+        <tbody>
+          <tr class="!border-t-0"><th scope="row" class="font-medium text-sub">AI Agent Builder</th><td class="text-right font-semibold">$297</td></tr>
+          <tr><th scope="row" class="font-medium text-sub">Live Coaching</th><td class="text-right font-semibold">$594</td></tr>
+          <tr><th scope="row" class="font-medium text-sub">Private Community</th><td class="text-right font-semibold">$197</td></tr>
+          <tr><th scope="row" class="font-medium text-sub">Business Automation Blueprint</th><td class="text-right font-semibold">$197</td></tr>
+          <tr><th scope="row" class="font-medium text-sub">Blueprint Updates</th><td class="text-right font-semibold">$174</td></tr>
+          <tr><th scope="row" class="font-medium text-sub">Business Accelerator (7 agents)</th><td class="text-right font-semibold">$731</td></tr>
+          <tr class="bg-white/[.04]"><th scope="row" class="text-[19px] sm:text-[23px] font-bold">Total value</th><td class="text-right text-[19px] sm:text-[23px] font-bold">$2,190</td></tr>
+          <tr class="win"><th scope="row" class="text-[21px] sm:text-[27px] font-extrabold text-turq">Your price today</th><td class="text-right text-[24px] sm:text-[34px] font-extrabold text-turq">$397</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-7 text-[18px] leading-relaxed text-sub">That's about $66/month for the agents, the coaching, the community, AND the building skills.</p>
+    <a href="#checkout" class="btn-turq mt-8 inline-block w-full sm:w-auto rounded-xl px-6 sm:px-12 py-4">
+      <span class="block text-[18px] sm:text-[21px] font-extrabold">Yes! Give Me the 6-Month Deal</span>
+      <span class="block mt-1 text-[14px] sm:text-[15px] font-semibold">One Payment: $397 <span class="inline-block">(6 Months Prepaid, Save $185)</span></span>
+    </a>
+    <p class="mt-4 text-[15px] text-gray-400">Membership continues at $97/mo after 6 months. Cancel anytime.</p>
+  </div>
+</section>
+
+<!-- ============ 7. 6-MONTH ROADMAP ============ -->
+<section id="roadmap" class="bg-gradient-to-b from-navy2 to-navy py-16 sm:py-[110px]">
+  <div class="max-w-[1120px] mx-auto px-5 sm:px-8">
+    <div class="text-center">
+      <h2 class="text-[31px] sm:text-[46px] font-extrabold leading-tight">The 6-Month Builder's Roadmap</h2>
+      <p class="mt-5 text-[18px] sm:text-[20px] text-sub">Here's exactly what your journey looks like.</p>
+    </div>
+    <ol class="mt-12 card rounded-2xl divide-y divide-white/10">
+      <li class="p-6 sm:px-9 sm:py-7 grid md:grid-cols-[120px_300px_1fr] gap-x-8 gap-y-2 md:items-baseline"><span class="text-[17px] font-bold text-turq">Month 1</span><span class="text-[20px] font-bold leading-snug">Agent Foundation</span><span class="text-[17px] leading-relaxed text-sub">Onboarding complete + your first custom agent designed and deployed</span></li>
+      <li class="p-6 sm:px-9 sm:py-7 grid md:grid-cols-[120px_300px_1fr] gap-x-8 gap-y-2 md:items-baseline"><span class="text-[17px] font-bold text-turq">Month 2</span><span class="text-[20px] font-bold leading-snug">Workflow Automation</span><span class="text-[17px] leading-relaxed text-sub">Content, email, and social media agents running your operations</span></li>
+      <li class="p-6 sm:px-9 sm:py-7 grid md:grid-cols-[120px_300px_1fr] gap-x-8 gap-y-2 md:items-baseline"><span class="text-[17px] font-bold text-turq">Month 3</span><span class="text-[20px] font-bold leading-snug">Multi-Agent Systems</span><span class="text-[17px] leading-relaxed text-sub">Agents working together with handoff protocols</span></li>
+      <li class="p-6 sm:px-9 sm:py-7 grid md:grid-cols-[120px_300px_1fr] gap-x-8 gap-y-2 md:items-baseline"><span class="text-[17px] font-bold text-turq">Month 4</span><span class="text-[20px] font-bold leading-snug">Agent Optimization</span><span class="text-[17px] leading-relaxed text-sub">Performance tuning — making your agents faster and smarter</span></li>
+      <li class="p-6 sm:px-9 sm:py-7 grid md:grid-cols-[120px_300px_1fr] gap-x-8 gap-y-2 md:items-baseline"><span class="text-[17px] font-bold text-turq">Month 5</span><span class="text-[20px] font-bold leading-snug">Business Function Expansion</span><span class="text-[17px] leading-relaxed text-sub">We give you the skills to build agents for your custom business functions.</span></li>
+      <li class="p-6 sm:px-9 sm:py-7 grid md:grid-cols-[120px_300px_1fr] gap-x-8 gap-y-2 md:items-baseline"><span class="text-[17px] font-bold text-turq">Month 6</span><span class="text-[20px] font-bold leading-snug">System Architecture</span><span class="text-[17px] leading-relaxed text-sub">Full custom agent design capability — you're the expert now</span></li>
+    </ol>
+    <p class="mt-8 text-center text-[18px] sm:text-[20px] font-semibold">Plus: Your Business Accelerator agents are working from Day 1 while you build.</p>
+  </div>
+</section>
+
+<!-- ============ 8. WITHOUT vs WITH ============ -->
+<section class="bg-[#081222] py-16 sm:py-[110px]">
+  <div class="max-w-[1120px] mx-auto px-5 sm:px-8">
+    <h2 class="text-center text-[31px] sm:text-[46px] font-extrabold leading-tight max-w-[860px] mx-auto">The Difference Between Staying Stuck and Scaling Faster</h2>
+    <div class="mt-12 grid md:grid-cols-2 gap-5">
+      <div class="rounded-2xl border border-white/10 bg-white/[.02] p-7 sm:p-9">
+        <h3 class="text-[22px] font-bold text-gray-300">Without Builders Club</h3>
+        <ul class="crosses mt-6 space-y-4 text-[17px] leading-relaxed text-gray-400">
+          <li>Limited to pre-built, generic agents</li>
+          <li>Wait for someone else to create solutions</li>
+          <li>Dependent on third-party tool updates</li>
+          <li>Miss advancements and fall behind</li>
+          <li>Build in isolation with no feedback</li>
+          <li>Strategy sits unused amid daily fires</li>
+        </ul>
+      </div>
+      <div class="card rounded-2xl p-7 sm:p-9" style="border-color:rgba(7,230,222,.45)">
+        <h3 class="text-[22px] font-bold text-turq">With Builders Club</h3>
+        <ul class="ticks mt-6 space-y-4 text-[17px] leading-relaxed">
+          <li>Build exactly what your business needs</li>
+          <li>Solve your own problems with custom agents</li>
+          <li>Become the expert others come to for help</li>
+          <!-- COACHING CADENCE (3 of 3): the live page says "Stay current with MONTHLY coaching + updates" here, but WEEKLY in the value stack above. Hamad: pick one and use it everywhere. -->
+          <li>Stay current with live coaching + updates</li>
+          <li>Supported by an active community of builders</li>
+          <li>Accelerator agents handle operations from Day 1</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9. PRICING ============ -->
+<section id="pricing" class="bg-navy py-16 sm:py-[110px]">
+  <div class="max-w-[1120px] mx-auto px-5 sm:px-8">
+    <div class="text-center">
+      <h2 class="text-[31px] sm:text-[46px] font-extrabold leading-tight">6-Month Pass — Lock In Before It's Gone</h2>
+      <p class="mt-6 text-[20px] sm:text-[24px] font-semibold"><span class="text-turq">$397 for 6 months</span>, then $97/mo after</p>
+    </div>
+
+    <div class="mt-12 card rounded-2xl overflow-hidden">
+      <table class="cmp text-[14px] sm:text-[18px] leading-snug">
+        <thead>
+          <tr>
+            <td class="w-[34%]"></td>
+            <th scope="col" class="w-[33%] text-[15px] sm:text-[20px] font-bold text-gray-400">Standard Rate</th>
+            <th scope="col" class="win text-[15px] sm:text-[20px] font-bold text-turq">6-Month Pass</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row" class="font-semibold">First 6 months</th><td class="text-gray-400">$97/mo = $582</td><td class="win font-bold">$397 one payment</td></tr>
+          <tr><th scope="row" class="font-semibold">After 6 months</th><td class="text-gray-400">$97/mo</td><td class="win font-bold">$97/mo</td></tr>
+          <tr><th scope="row" class="font-semibold">2-year total</th><td class="text-gray-400">$2,328</td><td class="win font-bold">$2,143</td></tr>
+          <tr><th scope="row" class="font-semibold">Total savings</th><td class="text-gray-400">—</td><td class="win font-bold text-emer">$185</td></tr>
+          <tr><th scope="row" class="font-semibold">Business Accelerator</th><td class="text-gray-400">$731 separate</td><td class="win font-bold text-emer">FREE (included)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="mt-6 card rounded-2xl p-7 sm:p-10 grid lg:grid-cols-[1fr_1.5fr] gap-10 lg:gap-14 lg:items-center">
+      <div class="text-center lg:text-left">
+        <p class="text-[18px] font-semibold text-sub">Your investment today</p>
+        <p class="mt-1 text-[68px] sm:text-[84px] font-extrabold leading-none text-turq">$397</p>
+        <p class="mt-4 text-[17px] leading-relaxed text-sub">Covers your first 6 months. Then $97/mo, cancel anytime.</p>
+      </div>
+      <div>
+        <h3 class="text-[20px] font-bold">Everything included:</h3>
+        <ul class="ticks mt-5 space-y-3 text-[17px] leading-relaxed text-sub">
+          <li>GenAI Builders Club full membership (6 months)</li>
+          <li>Live coaching calls + expert access</li>
+          <li>Private community (24/7)</li>
+          <li>Blueprint updates</li>
+          <li>Business Automation Blueprint</li>
+          <li>AI Agent Builder framework, with AI Agent Training (live calls + recorded library)</li>
+          <li class="font-semibold text-white">FREE BONUS: Business Accelerator Agent Workforce Suite ($731 value)</li>
+          <li class="font-semibold text-white">FREE BONUS: Copywriting Style Guide Wizard Agent</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-12 text-center">
+      <a href="#checkout" class="btn-turq inline-block w-full sm:w-auto rounded-xl px-6 sm:px-12 py-4">
+        <span class="block text-[18px] sm:text-[21px] font-extrabold">Yes! Give Me the 6-Month Deal</span>
+        <span class="block mt-1 text-[14px] sm:text-[15px] font-semibold">One Payment: $397 <span class="inline-block">(6 Months Prepaid, Save $185)</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10. TESTIMONIALS (verbatim from the live page) ============ -->
+<section id="testimonials" class="bg-gradient-to-b from-navy2 to-navy py-16 sm:py-[110px]">
+  <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
+    <h2 class="text-center text-[31px] sm:text-[46px] font-extrabold leading-tight">What Our Clients Are Saying</h2>
+
+    <figure class="mt-12 card rounded-2xl p-7 sm:p-11" style="border-color:rgba(7,230,222,.45)">
+      <blockquote class="lg:columns-2 lg:gap-12 text-[17px] sm:text-[18px] leading-[1.7] text-sub space-y-5">
+        <p>“Working with David has been a turning point in my professional journey. I initially started working with him as a Social Media Manager, but I soon realized that I was learning much more than just social media management. He introduced me to the real potential of AI, ChatGPT, advanced prompting techniques, AI agents, and building automated workflows.</p>
+        <p>One of the biggest things I learned from David was how to turn ideas into reality. As someone with a background in social media management and SEO, I had always wanted to build my own digital business, but web development was something I never thought I could do myself.</p>
+        <p>Through his guidance and the Business Launchpad, I discovered how tools like Claude and ChatGPT could help me build things I previously thought required an entire development team.</p>
+        <p>Today, I've started building my own website, which is much more than just a website. It's a complete social media ecosystem where I'm offering digital tools, services, prompts, and e-books, many of them completely free.</p>
+        <p>This didn't happen overnight. It took me around seven years of experience, curiosity, and hard work to reach this point. But David helped me see how I could use AI to turn my knowledge and ideas into something much bigger.</p>
+        <p>I'm genuinely amazed by David's products, knowledge, and the way he thinks about business and technology. I'm grateful that I got the opportunity to work with him because the impact has gone far beyond my original role.”</p>
+      </blockquote>
+      <figcaption class="mt-7 text-[18px] font-bold">Usman</figcaption>
+    </figure>
+
+    <div class="mt-5 grid lg:grid-cols-2 gap-5">
+      <figure class="card rounded-2xl p-7 sm:p-9 flex flex-col">
+        <blockquote class="flex-1 text-[17px] leading-[1.7] text-sub">“David’s structured methodology transformed how I utilize AI, moving me from basic tasks to complex marketing strategies and custom automation. His systematic guidance has been the key to delivering high-quality graphics, scripts, video content and strategies at a fraction of the usual time.”</blockquote>
+        <figcaption class="mt-6"><span class="block text-[18px] font-bold">Shahzaib Tariq</span><span class="block mt-1 text-[15px] text-gray-400">Social Media Marketing Manager &amp; Specialist</span></figcaption>
+      </figure>
+      <figure class="card rounded-2xl p-7 sm:p-9 flex flex-col">
+        <blockquote class="flex-1 text-[17px] leading-[1.7] text-sub">“Working with David gave me the exact blueprint to seamlessly integrate AI into my daily development workflows. His guidance hasn't just increased my productivity; it has completely multiplied the speed and quality of what I can deliver.”</blockquote>
+        <figcaption class="mt-6"><span class="block text-[18px] font-bold">Hamad Imran</span><span class="block mt-1 text-[15px] text-gray-400">GHL Expert &amp; Web Developer</span></figcaption>
+      </figure>
+      <figure class="card rounded-2xl p-7 sm:p-9 flex flex-col">
+        <blockquote class="flex-1 text-[17px] leading-[1.7] text-sub">
+          <p class="font-bold text-white">What were your biggest takeaways or results?</p>
+          <p class="mt-2">“One of my biggest takeaways was the ability to iterate on ideas at lightning speed. I learned how to use GenAI to stress-test my concepts and uncover angles I never would have seen on my own. I started with an idea, and this toolkit instantly jump-started my creative process, turning that idea into something I could actually build.”</p>
+          <p class="mt-6 font-bold text-white">Would you recommend this to someone thinking of buying?</p>
+          <p class="mt-2">“Absolutely. Whether you're just getting started with AI or trying to figure out how to apply it to build a business, this toolkit helps with the end-to-end process from ideation to launch. It truly feels like opening a door to a room full of experts you can talk to at any time.”</p>
+        </blockquote>
+        <figcaption class="mt-6 text-[18px] font-bold">Sonali</figcaption>
+      </figure>
+      <figure class="card rounded-2xl p-7 sm:p-9 flex flex-col">
+        <blockquote class="flex-1 text-[17px] leading-[1.7] text-sub space-y-5">
+          <p>“David was already a customer of mine. One evening we were talking shop, and I mentioned that I didn’t have a website. David said, ‘You know I run a GenAI business, right? I can build you one.’</p>
+          <p>He pulled most of what he needed from my social media posts, YouTube channel, eBay listings, and a few quick Google Meets. In less than a week, the site was 95% done. He also walked me through the whole Stripe setup, and I’m grateful for how patient he was with me.</p>
+          <p>I give David a 10 out of 10 for content, speed, and creativity, from the copy all the way to the banner he designed for me. If you can give David some content and help him understand your business, I don’t see why you wouldn’t be as happy with the results as I am.”</p>
+        </blockquote>
+        <figcaption class="mt-6"><span class="block text-[18px] font-bold">Joe Benner</span><span class="block mt-1 text-[15px] text-gray-400">JB Performance LLC</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 11. GUARANTEE ============ -->
+<section id="guarantee" class="bg-[#081222] py-16 sm:py-[110px]">
+  <div class="max-w-[860px] mx-auto px-5 sm:px-8 text-center">
+    <i class="fa-solid fa-shield-halved text-emer text-[56px]" aria-hidden="true"></i>
+    <h2 class="mt-6 text-[31px] sm:text-[46px] font-extrabold leading-tight">30-Day Money-Back Guarantee</h2>
+    <p class="mt-6 text-[18px] sm:text-[20px] leading-relaxed text-sub">Try the full Builders Club — coaching, community, agents, everything — for 30 days. If it doesn't deliver real value to your business, contact us for a full refund. No questions. No hoops.</p>
+    <p class="mt-6 text-[20px] sm:text-[23px] font-bold leading-snug">You either build something valuable, or you pay nothing. That's the deal.</p>
+  </div>
+</section>
+
+<!-- ============ 12. CHECKOUT ============ -->
+<section id="checkout" class="bg-gradient-to-b from-navy2 to-navy py-16 sm:py-[110px]">
+  <div class="max-w-[1120px] mx-auto px-5 sm:px-8">
+    <div class="text-center">
+      <h2 class="text-[31px] sm:text-[46px] font-extrabold leading-tight">Join the GenAI Builders Club</h2>
+      <p class="mt-5 text-[18px] sm:text-[20px] text-sub">$397 today for 6 months, then $97/mo after. Cancel anytime.</p>
+    </div>
+
+    <div class="mt-12 grid lg:grid-cols-[1.35fr_1fr] gap-6">
+      <!--
+        CHECKOUT FORM PLACEHOLDER. Hamad: replace this box with the GHL 1-step or 2-step order form.
+        Product: 6-Month Pass, $397 one-time, then converts to $97/mo after 180 days.
+        This is a first purchase from the homepage, so it needs a full checkout (contact + card fields), not a one-click upsell button.
+        The checkout behind the live page's buttons was not tested in the audit.
+      -->
+      <div class="order-2 lg:order-1 rounded-2xl border-2 border-dashed border-turq/50 bg-turq/[.04] min-h-[380px] sm:min-h-[460px] flex flex-col items-center justify-center text-center p-8">
+        <i class="fa-regular fa-credit-card text-turq text-[44px]" aria-hidden="true"></i>
+        <p class="mt-5 text-[28px] sm:text-[34px] font-extrabold">Checkout Form</p>
+        <p class="mt-3 max-w-[360px] text-[16px] leading-relaxed text-gray-400">Placeholder. The GHL order form goes here.</p>
+      </div>
+
+      <div class="order-1 lg:order-2 card rounded-2xl p-7 sm:p-9">
+        <h3 class="text-[22px] font-bold">Your order</h3>
+        <dl class="mt-6 text-[17px]">
+          <div class="flex justify-between gap-6 py-4 border-t border-white/10"><dt class="text-sub">Builders Club, 6 months</dt><dd class="font-semibold">$397</dd></div>
+          <div class="flex justify-between gap-6 py-4 border-t border-white/10"><dt class="text-sub">Business Accelerator, 7 agents</dt><dd class="font-semibold text-emer">FREE</dd></div>
+          <div class="flex justify-between items-baseline gap-6 py-5 border-t border-white/10"><dt class="text-[20px] font-bold">Due today</dt><dd class="text-[32px] font-extrabold text-turq">$397</dd></div>
+          <div class="flex justify-between gap-6 py-4 border-t border-white/10"><dt class="text-sub">After 6 months</dt><dd class="font-semibold">$97/mo</dd></div>
+        </dl>
+        <h4 class="mt-6 text-[17px] font-bold">Terms &amp; details</h4>
+        <ul class="ticks mt-4 space-y-2.5 text-[15px] leading-relaxed text-sub">
+          <li>6-Month Pass grants 180 days of full access</li>
+          <li>Includes Business Accelerator Agent Workforce Suite at no additional cost</li>
+          <li>Auto-renews at $97/month after 6 months</li>
+          <li>Cancel anytime via <a href="mailto:info@fasttrackgenai.com" class="text-turq underline underline-offset-2">info@fasttrackgenai.com</a></li>
+          <li>30-day money-back guarantee applies to initial $397 purchase</li>
+          <li>No coding required — all frameworks are step-by-step</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="mt-8 text-[15px] leading-relaxed text-gray-400"><strong class="text-sub">Subscription disclosure:</strong> By purchasing the GenAI Builders Club 6-Month Pass, you will be charged a one-time payment of $397 today. This pass includes access to the Business Accelerator program at no additional cost. After your 6-month pass expires, your membership will automatically convert to a recurring monthly subscription of $97/mo. Cancel anytime. Cancellations received within the 30 day window will be processed as a full refund. Cancellations beyond the 30 day window will stop any further recurring monthly payments. To cancel, email info@fasttrackgenai.com.</p>
+  </div>
+</section>
+
+<!-- ============ 13. LEGAL ============ -->
+<section class="bg-[#081222] border-t border-white/5 py-14">
+  <div class="max-w-[1120px] mx-auto px-5 sm:px-8 space-y-6 text-[14px] leading-relaxed text-gray-400">
+    <p><strong class="text-sub">Disclaimer:</strong> Results mentioned are not typical and will vary based on a variety of factors including but not limited to your background, experience, and work ethic. All business entails risk as well as massive and consistent effort and action. If you're not willing to accept that, please do not purchase.</p>
+    <p><strong class="text-sub">Earnings disclaimer:</strong> We don't believe in get-rich-quick programs. We believe in hard work, adding value, building relationships, and serving others. That's what our programs are designed to help you do. As stated by law, we can not and do not make any guarantees about your own ability to get results or earn any money with our ideas, information, programs, or strategies. We don't know you and your results in life are up to you. Agreed? We're here to help by giving you our greatest strategies to move you forward faster. However, nothing on this page or any of our websites or emails is a promise or guarantee of future earnings. Any financial numbers referenced here, or on any of our sites or emails, are simply estimates or projections or past results, and should not be considered exact, actual, or as a promise of potential earnings all numbers are illustrative only.</p>
+    <!-- REFUND POLICY: the live Builders Club page names the "GenAI Business Launchpad" in this paragraph, which is the wrong product. Corrected to Builders Club here. The last sentence is carried over unchanged, but the guarantee above does not mention "foundational resources", so check it before launch. -->
+    <p><strong class="text-sub">Refund policy:</strong> We offer a 30-day money-back guarantee on the GenAI Builders Club. If you're not satisfied with your purchase, contact us within 30 days for a full refund. You will retain access to the foundational resources as outlined in our guarantee.</p>
+    <p><strong class="text-sub">Testimonial disclaimer:</strong> The testimonials and examples used are exceptional results achieved by past customers and are not intended to represent or guarantee that current or future customers will achieve the same or similar results. Industry benchmark data cited comes from third-party research studies and represents aggregate findings, not individual guarantees.</p>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ 14. FOOTER ============ -->
+<footer class="bg-[#050C18] border-t border-white/5">
+  <div class="max-w-[1440px] mx-auto px-5 sm:px-8 xl:px-12 py-14 flex flex-col xl:flex-row gap-10 items-center justify-between text-center xl:text-left">
+    <div>
+      <img src="images/ftg-logo-light.png" alt="Fast Track GenAI" class="h-[42px] w-auto mx-auto xl:mx-0">
+      <p class="mt-4 text-[15px] text-gray-500">© 2026 Fast Track GenAI™. All rights reserved.</p>
+    </div>
+    <ul class="flex flex-wrap justify-center gap-x-8 gap-y-4 text-[15px] text-gray-400">
+      <li><a href="home.html" class="hover:text-turq">Home</a></li>
+      <li><a href="#" class="hover:text-turq">Bio</a></li>
+      <li><a href="#" class="hover:text-turq">Mission</a></li>
+      <li><a href="webapp-builds.html" class="hover:text-turq">Website &amp; Web App Builds</a></li>
+      <li><a href="#" class="hover:text-turq">Contact Us</a></li>
+      <li><a href="#" class="hover:text-turq">Privacy Policy</a></li>
+      <li><a href="#" class="hover:text-turq">Terms</a></li>
+    </ul>
+    <div class="flex gap-3">
+      <a href="#" aria-label="LinkedIn" class="w-11 h-11 rounded-full border border-white/15 flex items-center justify-center text-gray-300 hover:text-turq hover:border-turq"><i class="fa-brands fa-linkedin-in"></i></a>
+      <a href="#" aria-label="YouTube" class="w-11 h-11 rounded-full border border-white/15 flex items-center justify-center text-gray-300 hover:text-turq hover:border-turq"><i class="fa-brands fa-youtube"></i></a>
+      <a href="#" aria-label="Facebook" class="w-11 h-11 rounded-full border border-white/15 flex items-center justify-center text-gray-300 hover:text-turq hover:border-turq"><i class="fa-brands fa-facebook-f"></i></a>
+      <a href="#" aria-label="X" class="w-11 h-11 rounded-full border border-white/15 flex items-center justify-center text-gray-300 hover:text-turq hover:border-turq"><i class="fa-brands fa-x-twitter"></i></a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
